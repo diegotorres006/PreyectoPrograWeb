@@ -1,109 +1,99 @@
 <div class="min-h-screen bg-base-200 font-sans pb-20">
 
   <div *ngIf="isLoading" class="flex justify-center items-center h-screen">
-    <span class="loading loading-infinity loading-lg text-primary"></span>
+    <span class="loading loading-ring loading-lg text-primary"></span>
   </div>
 
-  <div *ngIf="!isLoading && programmer" class="animate-fade-in-up">
+  <div *ngIf="!isLoading && programmer" class="animate-fade-in">
     
-    <div class="hero bg-base-100 shadow-xl mb-8 pb-8 pt-20"> 
-      <div class="hero-content flex-col lg:flex-row gap-8">
+    <div class="bg-base-100 border-b border-base-300 pt-20 pb-10 px-4 mb-10 shadow-sm">
+      <div class="container mx-auto max-w-4xl flex flex-col md:flex-row items-center gap-8">
         
-        <div class="avatar">
-          <div class="w-32 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2 shadow-2xl">
+        <div class="avatar relative">
+          <div class="w-32 md:w-40 rounded-full ring ring-primary ring-offset-base-100 ring-offset-2 shadow-2xl">
             <img [src]="programmer.photoUrl || 'https://ui-avatars.com/api/?name=' + programmer.name" />
+          </div>
+          <div class="absolute bottom-0 right-2 badge badge-success gap-1 shadow-lg">
+            <div class="w-2 h-2 rounded-full bg-white animate-pulse"></div> Open to work
           </div>
         </div>
 
-        <div class="text-center lg:text-left">
-          <div class="badge badge-primary badge-outline mb-2">{{ programmer.specialty }}</div>
-          <h1 class="text-5xl font-bold text-base-content">{{ programmer.name }}</h1>
-          <p class="py-6 max-w-xl text-lg opacity-80">{{ programmer.description }}</p>
+        <div class="text-center md:text-left flex-1">
+          <h1 class="text-4xl md:text-5xl font-black text-base-content mb-2">{{ programmer.name }}</h1>
+          <div class="flex flex-wrap gap-2 justify-center md:justify-start mb-4">
+            <span class="badge badge-lg badge-outline font-mono">{{ programmer.specialty }}</span>
+            <span class="badge badge-lg badge-ghost gap-1"><svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg> Remote / Local</span>
+          </div>
+          <p class="text-lg opacity-80 leading-relaxed max-w-2xl">{{ programmer.description }}</p>
           
-          <div class="flex gap-3 justify-center lg:justify-start">
-            
-            <a *ngIf="programmer.contact?.github" [href]="programmer.contact.github" target="_blank" class="btn btn-neutral btn-sm gap-2">
-              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
+          <div class="flex gap-3 mt-6 justify-center md:justify-start">
+             <a *ngIf="programmer.contact?.github" [href]="programmer.contact.github" target="_blank" class="btn btn-neutral gap-2 shadow-lg">
+              <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg>
               GitHub
             </a>
-            
-            <a [href]="'mailto:' + programmer.contact?.email" class="btn btn-primary btn-sm">Contactar</a>
-            
-            <a *ngIf="isOwner" routerLink="/programmer" class="btn btn-secondary btn-sm text-white">
-              ← Volver a mi Panel
+            <a [href]="'mailto:' + programmer.contact?.email" class="btn btn-outline border-base-content/20">
+              Email
             </a>
-
-            <a *ngIf="!isOwner" routerLink="/home" class="btn btn-ghost btn-sm">
-              ← Volver
-            </a>
-
+            <a *ngIf="isOwner" routerLink="/programmer" class="btn btn-secondary text-white">⚙️ Editar Perfil</a>
+             <a *ngIf="!isOwner" routerLink="/home" class="btn btn-ghost">← Volver</a>
           </div>
         </div>
       </div>
     </div>
 
-    <div class="container mx-auto px-4">
-      
-      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+    <div class="container mx-auto px-4 max-w-6xl">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-10">
         
         <div>
-          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-secondary">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" /></svg>
-            Proyectos Académicos
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-base-content/10 pb-2">
+            <span class="text-secondary">🎓</span> Proyectos Académicos
           </h2>
 
-          <div *ngIf="academicProjects.length === 0" class="alert alert-ghost border-dashed border-2 border-base-content/20">
-            <span>Aún no hay proyectos académicos registrados.</span>
+          <div *ngIf="academicProjects.length === 0" class="alert alert-ghost border-dashed border-2 text-sm opacity-60">
+            No hay proyectos académicos publicados.
           </div>
 
-          <div *ngFor="let p of academicProjects" class="card bg-base-100 shadow-md mb-4 border-l-4 border-secondary hover:scale-[1.01] transition-transform">
-            <div class="card-body p-5">
-              <div class="flex justify-between items-start">
-                <h3 class="card-title text-lg">{{ p.title }}</h3>
-                <div class="badge badge-secondary badge-outline text-xs">{{ p.role }}</div>
-              </div>
-              
-              <p class="text-sm opacity-70 mt-2">{{ p.description }}</p>
-              
-              <div class="flex flex-wrap gap-1 mt-3">
-                <span *ngFor="let tech of p.tech" class="badge badge-ghost badge-xs">{{ tech }}</span>
-              </div>
+          <div *ngFor="let p of academicProjects" class="mockup-code bg-base-100 border border-base-300 text-base-content mb-6 shadow-md hover:shadow-xl transition-all">
+            <pre data-prefix="$" class="text-secondary"><code>install {{ p.title | lowercase | slice:0:15 }}</code></pre> 
+            <div class="px-6 py-4 bg-base-100">
+               <div class="flex justify-between items-start mb-2">
+                 <h3 class="font-bold text-lg text-primary">{{ p.title }}</h3>
+                 <span class="badge badge-sm badge-secondary badge-outline">{{ p.role }}</span>
+               </div>
+               <p class="text-sm opacity-80 mb-4">{{ p.description }}</p>
+               
+               <div class="flex flex-wrap gap-2 mb-4">
+                 <span *ngFor="let t of p.tech" class="badge badge-ghost badge-sm font-mono text-[10px] bg-base-200">{{ t }}</span>
+               </div>
 
-              <div class="card-actions justify-end mt-4 pt-2 border-t border-base-200">
-                <a *ngIf="p.repo" [href]="p.repo" target="_blank" class="link link-secondary text-xs no-underline font-bold">Ver Código</a>
-                <a *ngIf="p.demo" [href]="p.demo" target="_blank" class="link link-accent text-xs no-underline font-bold ml-3">Ver Demo Live</a>
-              </div>
+               <div class="flex gap-3 border-t border-base-200 pt-3">
+                 <a *ngIf="p.repo" [href]="p.repo" target="_blank" class="text-xs font-bold link link-hover text-secondary">View Source</a>
+                 <a *ngIf="p.demo" [href]="p.demo" target="_blank" class="text-xs font-bold link link-hover text-accent">Live Demo</a>
+               </div>
             </div>
           </div>
         </div>
 
         <div>
-          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 text-accent">
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
-            Proyectos Laborales
+          <h2 class="text-2xl font-bold mb-6 flex items-center gap-2 border-b border-base-content/10 pb-2">
+            <span class="text-accent">💼</span> Experiencia Laboral
           </h2>
 
-          <div *ngIf="workProjects.length === 0" class="alert alert-ghost border-dashed border-2 border-base-content/20">
-            <span>Aún no hay experiencia laboral registrada.</span>
+           <div *ngIf="workProjects.length === 0" class="alert alert-ghost border-dashed border-2 text-sm opacity-60">
+            No hay experiencia laboral publicada.
           </div>
 
-          <div *ngFor="let p of workProjects" class="card bg-base-100 shadow-md mb-4 border-l-4 border-accent hover:scale-[1.01] transition-transform">
+          <div *ngFor="let p of workProjects" class="card bg-base-100 border-l-4 border-accent shadow-md mb-6 hover:translate-x-1 transition-all">
             <div class="card-body p-5">
-              <div class="flex justify-between items-start">
-                <h3 class="card-title text-lg">{{ p.title }}</h3>
-                <div class="badge badge-accent badge-outline text-xs">{{ p.role }}</div>
-              </div>
-              
-              <p class="text-sm opacity-70 mt-2">{{ p.description }}</p>
-              
-              <div class="flex flex-wrap gap-1 mt-3">
-                <span *ngFor="let tech of p.tech" class="badge badge-ghost badge-xs">{{ tech }}</span>
-              </div>
-
-              <div class="card-actions justify-end mt-4 pt-2 border-t border-base-200">
-                <a *ngIf="p.repo" [href]="p.repo" target="_blank" class="link link-secondary text-xs no-underline font-bold">Ver Código</a>
-                <a *ngIf="p.demo" [href]="p.demo" target="_blank" class="link link-accent text-xs no-underline font-bold ml-3">Ver Demo Live</a>
-              </div>
+              <h3 class="card-title text-accent">{{ p.title }}</h3>
+              <div class="text-xs font-mono opacity-50 mb-2">// {{ p.role }}</div>
+              <p class="text-sm">{{ p.description }}</p>
+               <div class="flex flex-wrap gap-1 mt-3">
+                 <span *ngFor="let t of p.tech" class="badge badge-outline badge-xs">{{ t }}</span>
+               </div>
+               <div class="card-actions justify-end mt-2">
+                 <a *ngIf="p.demo" [href]="p.demo" target="_blank" class="btn btn-xs btn-accent btn-outline">Visit</a>
+               </div>
             </div>
           </div>
         </div>

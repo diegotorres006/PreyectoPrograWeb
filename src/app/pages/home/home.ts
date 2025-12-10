@@ -1,9 +1,10 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms'; 
-import { RouterLink, Router } from '@angular/router'; // <--- IMPORTA Router
-import { Firestore, collection, collectionData, addDoc } from '@angular/fire/firestore';
-import { Auth, signOut } from '@angular/fire/auth'; // <--- IMPORTA signOut
+import { RouterLink, Router } from '@angular/router'; 
+// 👇 IMPORTANTE: Agrega 'query' y 'where'
+import { Firestore, collection, collectionData, addDoc, query, where } from '@angular/fire/firestore';
+import { Auth, signOut } from '@angular/fire/auth'; 
 
 @Component({
   selector: 'app-home',
@@ -13,13 +14,16 @@ import { Auth, signOut } from '@angular/fire/auth'; // <--- IMPORTA signOut
 })
 export class HomeComponent implements OnInit {
   private firestore = inject(Firestore);
-  private auth = inject(Auth);
-  private router = inject(Router); // <--- INYECTA EL ROUTER
+  public auth = inject(Auth); // Hazlo público para usarlo en el HTML
+  private router = inject(Router);
 
-  // Datos
+  // Datos de Programadores
   allProgrammers: any[] = [];
   filteredProgrammers: any[] = [];
   isLoading: boolean = true;
+
+  // 👇 NUEVO: Mis Notificaciones (Citas solicitadas)
+  myAppointments: any[] = []; 
 
   // Filtros
   searchTerm: string = '';
@@ -29,25 +33,38 @@ export class HomeComponent implements OnInit {
   // Modal Agendar
   isModalOpen: boolean = false;
   selectedProgrammer: any = null; 
-
-  // Objeto Cita
   appointment = { date: '', time: '', comment: '' };
 
-  // Variable para saber quién está logueado (Opcional, para mostrar su email)
   currentUserEmail: string | null = null;
 
   ngOnInit() {
-    this.currentUserEmail = this.auth.currentUser?.email || null; // Guardamos el email
+    this.currentUserEmail = this.auth.currentUser?.email || null; 
 
+    // 1. Cargar Programadores
     const ref = collection(this.firestore, 'programmers');
     collectionData(ref, { idField: 'id' }).subscribe((data) => {
       this.allProgrammers = data;
       this.applyFilters();
       this.isLoading = false;
     });
+
+    // 2. 👇 CARGAR MIS CITAS (Notificaciones)
+    if (this.currentUserEmail) {
+      this.loadMyAppointments();
+    }
   }
 
-  // --- FUNCIÓN CERRAR SESIÓN (NUEVA) ---
+  // 👇 LÓGICA DE NOTIFICACIONES
+  loadMyAppointments() {
+    const appRef = collection(this.firestore, 'appointments');
+    // Buscamos solo las citas donde el studentEmail sea el mío
+    const q = query(appRef, where('studentEmail', '==', this.currentUserEmail));
+    
+    collectionData(q, { idField: 'id' }).subscribe((data) => {
+      this.myAppointments = data;
+    });
+  }
+
   async logout() {
     try {
       await signOut(this.auth);
@@ -62,10 +79,8 @@ export class HomeComponent implements OnInit {
     this.filteredProgrammers = this.allProgrammers.filter(p => {
       const name = (p.name || '').toLowerCase();
       const specialty = (p.specialty || '').toLowerCase();
-      
-      const matchesSearch = name.includes(term) || specialty.includes(term);
-      const matchesSpecialty = this.selectedSpecialty === 'All' || p.specialty === this.selectedSpecialty;
-      return matchesSearch && matchesSpecialty;
+      return (name.includes(term) || specialty.includes(term)) &&
+             (this.selectedSpecialty === 'All' || p.specialty === this.selectedSpecialty);
     });
   }
 
@@ -98,13 +113,13 @@ export class HomeComponent implements OnInit {
         programmerName: this.selectedProgrammer.name, 
         date: this.appointment.date,
         time: this.appointment.time,
-        comment: this.appointment.comment,
+        comment: this.appointment.comment || '',
         status: 'Pendiente', 
-        createdAt: new Date()
+        createdAt: new Date().toISOString() // Mejor usar formato ISO string
       };
 
       await addDoc(collection(this.firestore, 'appointments'), newBooking);
-      alert(`✅ ¡Cita agendada con ${this.selectedProgrammer.name}!`);
+      alert(`✅ ¡Cita solicitada! Verás la respuesta en tu panel.`);
       this.closeModal();
 
     } catch (error) {
